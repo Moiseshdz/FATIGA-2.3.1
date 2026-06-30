@@ -1,0 +1,24 @@
+// CHECKLIST: For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBdqKRS7yacnsb4x2skabJinZU_Q1c_0qw",
+  authDomain: "checklist-calle-api.firebaseapp.com",
+  projectId: "checklist-calle-api",
+  storageBucket: "checklist-calle-api.firebasestorage.app",
+  messagingSenderId: "1046193679893",
+  appId: "1:1046193679893:web:31a81a516be635fbd1681c",
+  measurementId: "G-JS96CYLV3M"
+};
+
+
+
+// FATIGA: For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAbxnfhkXxdWiY_GSr1LiP-sBkpP7KyCXM",
+  authDomain: "fatiga-calle--api.firebaseapp.com",
+  databaseURL: "https://fatiga-calle--api-default-rtdb.firebaseio.com",
+  projectId: "fatiga-calle--api",
+  storageBucket: "fatiga-calle--api.firebasestorage.app",
+  messagingSenderId: "478461494041",
+  appId: "1:478461494041:web:cb916fc5c7c3b7a861fb88",
+  measurementId: "G-345Q5JPQWZ"
+};

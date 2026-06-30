@@ -70,100 +70,229 @@
             padding: 24px;
         }
 
-        /* FORMULARIO DINÁMICO */
+        /* FORMULARIO DINÁMICO MEJORADO */
         .form-panel {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 32px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(248,250,252,.98) 100%);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(203, 213, 225, 0.9);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        .form-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .form-panel h3 {
-            margin: 0 0 16px 0;
+            margin: 0;
             font-size: 14px;
             text-transform: uppercase;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
+            color: #334155;
+            letter-spacing: 0.8px;
+            font-weight: 900;
+        }
+
+        .form-subtitle {
+            margin: 5px 0 0 0;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 900;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
             align-items: end;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 7px;
+            min-width: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+        }
+
+        .form-group:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
         }
 
         label {
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 900;
             color: #475569;
+            letter-spacing: .25px;
+            text-transform: uppercase;
+            line-height: 1.15;
         }
 
         input,
         select {
+            width: 100%;
+            height: 44px;
+            box-sizing: border-box;
             background-color: #f8fafc;
             color: var(--text-main);
             border: 1px solid #cbd5e1;
-            padding: 10px 12px;
-            border-radius: 8px;
+            padding: 0 12px;
+            border-radius: 10px;
             font-size: 14px;
-            transition: all 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            min-width: 0;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
         }
 
         input:focus,
         select:focus {
             outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
         }
 
         .btn-submit {
-            background-color: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
             border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 0 22px;
+            border-radius: 12px;
+            font-weight: 900;
             cursor: pointer;
-            height: 41px;
-            font-size: 17px;
+            height: 46px;
+            min-width: 160px;
+            font-size: 15px;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 22px rgba(15, 23, 42, 0.18);
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
         }
 
         .btn-submit:hover {
-            background-color: #1e293b;
+            transform: translateY(-1px);
+            box-shadow: 0 16px 26px rgba(15, 23, 42, 0.24);
         }
 
         .btn-cancelar {
-            background-color: #64748b;
-            margin-right: 8px;
-            font-size: 20px;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #64748b 0%, #334155 100%);
+            min-width: 130px;
+            padding: 0 20px;
+            font-size: 15px !important;
         }
 
         .btn-cancelar:hover {
-            background-color: #475569;
+            background: linear-gradient(135deg, #475569 0%, #1e293b 100%);
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0 12px;
+            height: 44px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .switch-text {
+            font-size: 12px;
+            font-weight: 900;
+            color: #334155;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .action-toolbar {
+            grid-column: 1 / -1;
+            width: 100%;
+            display: none;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 6px;
+            animation: accionesFormularioIn .18s ease-out;
+        }
+
+        .action-toolbar.visible {
+            display: flex;
+        }
+
+        .form-panel.form-active {
+            border-color: #93c5fd;
+            box-shadow: 0 22px 46px rgba(37, 99, 235, 0.15);
+        }
+
+        @keyframes accionesFormularioIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-json-bar {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .btn-json {
             background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
             color: #ffffff;
             border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-weight: 800;
+            padding: 0 16px;
+            border-radius: 10px;
+            font-weight: 900;
             cursor: pointer;
-            height: 41px;
-            box-shadow: 0 6px 14px rgba(15, 118, 110, 0.24);
+            height: 42px;
+            box-shadow: 0 8px 16px rgba(15, 118, 110, 0.22);
             white-space: nowrap;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
         }
 
         .btn-json:hover {
@@ -177,17 +306,25 @@
 
         .btn-json-import {
             background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.24);
+            box-shadow: 0 8px 16px rgba(124, 58, 237, 0.22);
         }
 
         .btn-json-import:hover {
             background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
         }
 
+        .btn-json-danger {
+            background: linear-gradient(135deg, #991b1b 0%, #ef4444 100%);
+            box-shadow: 0 8px 16px rgba(185, 28, 28, 0.22);
+        }
+
+        .btn-json-danger:hover {
+            background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+        }
 
         .btn-json-folder {
             background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
-            box-shadow: 0 6px 14px rgba(202, 138, 4, 0.24);
+            box-shadow: 0 8px 16px rgba(202, 138, 4, 0.22);
         }
 
         .btn-json-folder:hover {
@@ -197,23 +334,23 @@
         .json-route-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             width: 100%;
             flex: 1 1 100%;
         }
 
         .json-route-input {
-            flex: 1 1 260px;
+            flex: 1 1 360px;
             min-width: 220px;
-            height: 41px;
+            height: 42px;
             box-sizing: border-box;
             background: #ffffff;
             border: 1px solid #94a3b8;
-            border-radius: 8px;
+            border-radius: 10px;
             color: #0f172a;
             font-size: 12px;
             font-weight: 800;
-            padding: 10px 12px;
+            padding: 0 12px;
             cursor: pointer;
         }
 
@@ -222,24 +359,17 @@
             font-weight: 700;
         }
 
-
-        .action-toolbar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
         .btn-json-toggle {
+            align-self: flex-start;
             background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
             color: #ffffff;
             border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
+            padding: 0 18px;
+            border-radius: 12px;
             font-weight: 900;
             cursor: pointer;
-            height: 41px;
-            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+            height: 44px;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.20);
             white-space: nowrap;
             transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
         }
@@ -251,24 +381,28 @@
 
         .btn-json-toggle.active {
             background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
-            box-shadow: 0 8px 18px rgba(3, 105, 161, 0.28);
+            box-shadow: 0 10px 22px rgba(3, 105, 161, 0.26);
         }
 
         .json-actions-panel {
             display: none;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             flex-wrap: wrap;
-            padding: 6px;
-            border-radius: 10px;
-            background: rgba(248, 250, 252, 0.96);
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(248, 250, 252, 0.98);
             border: 1px solid #cbd5e1;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
             animation: panelJSONIn .18s ease-out;
         }
 
         .json-actions-panel.visible {
             display: flex;
+        }
+
+        .input-hint {
+            display: none !important;
         }
 
         @keyframes panelJSONIn {
@@ -282,16 +416,30 @@
             }
         }
 
-        @media (max-width: 640px) {
-            .action-toolbar,
-            .json-actions-panel {
-                width: 100%;
+        @media (max-width: 860px) {
+            .form-panel {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .form-panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-toolbar {
+                justify-content: stretch;
             }
 
             .action-toolbar > button,
             .json-actions-panel > button,
             .json-route-input,
-            .json-route-row {
+            .json-route-row,
+            .btn-json-toggle {
                 flex: 1 1 100%;
                 width: 100%;
             }
@@ -877,20 +1025,20 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 0 12px;
-            height: 41px;
-            max-height: 41px;
+            height: 44px;
+            max-height: 44px;
             box-sizing: border-box;
             overflow: hidden;
         }
 
         .switch-text {
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 900;
             color: #334155;
             line-height: 1.1;
             white-space: nowrap;
@@ -972,37 +1120,44 @@
     <div class="container">
 
         <div class="form-panel">
-            <h3 id="form-action-title">➕ Registro Inmediato de Recursos</h3>
+            <div class="form-panel-header">
+                <div>
+                    <h3 id="form-action-title">➕ Registro inmediato de recursos</h3>
+                    <p class="form-subtitle">Captura dinámica: elementos, unidades, asignación y turnos automáticos.</p>
+                </div>
+                <span class="form-status-pill">⏱️ Turnos automáticos activos</span>
+            </div>
+
             <div class="form-grid">
                 <div class="form-group">
-                    <label>1. Corporación</label>
+                    <label>Corporación</label>
                     <select id="ins-corp" onchange="actualizarOpcionesJerarquia()">
-                        <option value="SPM">👮 Seguridad Pública (SPM - 24x24)</option>
-                        <option value="PC">🚑 Protección Civil (PC - 24x24)</option>
-                        <option value="TRVM">🚦 Tránsito Vial (TRVM - 8H)</option>
+                        <option value="SPM">👮 Seguridad Pública</option>
+                        <option value="PC">🚑 Protección Civil</option>
+                        <option value="TRVM">🚦 Tránsito Vial</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label>2. Tipo de Recurso</label>
+                    <label>Tipo de recurso</label>
                     <select id="ins-tipo" onchange="conmutarCamposFormulario()">
-                        <option value="elemento">👤 Personal Operativo</option>
-                        <option value="unidad">🚔 Unidad / Vehículo Móvil</option>
+                        <option value="elemento">👤 Personal operativo</option>
+                        <option value="unidad">🚔 Unidad / vehículo móvil</option>
                     </select>
                 </div>
 
                 <div class="form-group" id="group-tipo-unidad" style="display:none;">
-                    <label>3. Tipo de Unidad</label>
+                    <label>Tipo de unidad</label>
                     <select id="ins-tipo-unidad" onchange="actualizarPlaceholderUnidad()"></select>
                 </div>
 
                 <div class="form-group" id="group-jerarquia">
-                    <label>3. Jerarquía / Rango</label>
+                    <label>Jerarquía / rango</label>
                     <select id="ins-jerarquia" onchange="conmutarCamposFormulario()"></select>
                 </div>
 
                 <div class="form-group" id="group-guardia">
-                    <label>4. Guardia / Turno</label>
+                    <label>Guardia / turno</label>
                     <select id="ins-guardia">
                         <option value="A">Guardia A</option>
                         <option value="B">Guardia B</option>
@@ -1011,35 +1166,42 @@
                     </select>
                 </div>
 
+                <div class="form-group" id="group-jornada-trvm" style="display:none;">
+                    <label>Jornada tránsito</label>
+                    <select id="ins-jornada-trvm" onchange="actualizarAyudaFechaTurno()">
+                        <option value="8h">8 horas diario</option>
+                        <option value="24x24">24x24</option>
+                    </select>
+                </div>
+
                 <div class="form-group" id="group-asignar-unidad">
-                    <label>5. ¿Está asignado a unidad?</label>
+                    <label>Asignación a unidad</label>
                     <div class="switch-row">
-                        <span class="switch-text">Activar, si.</span>
+                        <span class="switch-text">Activar asignación</span>
                         <label class="switch">
-                            <input type="checkbox" id="ins-asignar-unidad" checked
-                                onchange="conmutarAsignacionUnidad()">
+                            <input type="checkbox" id="ins-asignar-unidad" checked onchange="conmutarAsignacionUnidad()">
                             <span class="slider"></span>
                         </label>
                     </div>
                 </div>
 
                 <div class="form-group" id="group-tipo-unidad-asignada" style="display:none;">
-                    <label>6. Tipo de unidad asignada</label>
+                    <label>Tipo de unidad asignada</label>
                     <select id="ins-tipo-unidad-asignada" onchange="actualizarOpcionesUnidadAsignada()"></select>
                 </div>
 
                 <div class="form-group" id="group-unidad-asignada">
-                    <label>7. ¿En qué unidad está?</label>
+                    <label>Unidad asignada</label>
                     <select id="ins-unidad-asignada"></select>
                 </div>
 
                 <div class="form-group">
-                    <label id="label-nombre">8. Nombre Completo</label>
-                    <input id="ins-nombre" placeholder="Ej: Juan Lopez García">
+                    <label id="label-nombre">Nombre completo</label>
+                    <input id="ins-nombre" placeholder="Ej: Juan López García">
                 </div>
 
                 <div class="form-group" id="group-sexo">
-                    <label>9. Sexo</label>
+                    <label>Sexo</label>
                     <select id="ins-sexo">
                         <option value="hombre">👨 Hombre</option>
                         <option value="mujer">👩 Mujer</option>
@@ -1047,40 +1209,37 @@
                 </div>
 
                 <div class="form-group" id="group-contacto">
-                    <label>10. Número Celular</label>
+                    <label>Número celular</label>
                     <input id="ins-contacto" placeholder="Ej: 917 000 0000">
                 </div>
 
                 <div class="form-group" id="group-fecha">
-                    <label id="label-fecha-inicio">11. Fecha inicial y hora de inicio</label>
+                    <label id="label-fecha-inicio">Fecha y hora de inicio</label>
                     <input type="datetime-local" id="ins-fecha-inicio" required>
-                    <small class="input-hint" id="fecha-hint" style="display:none;"></small>
                 </div>
 
-                <div class="action-toolbar">
-                  
-                    <button class="btn-submit" id="btn-registrar-c5" onclick="agregarAlDirectorio()">Registrar </button>
-                      <button class="btn-submit btn-cancelar" id="btn-cancelar-edicion" style="display: none;"
-                        onclick="cancelarEdicion()">X</button>
+                <div class="action-toolbar" id="form-action-toolbar" aria-hidden="true">
+                    <button class="btn-submit" id="btn-registrar-c5" onclick="agregarAlDirectorio()">Registrar</button>
+                    <button class="btn-submit btn-cancelar" id="btn-cancelar-edicion" onclick="cancelarEdicion()">Cancelar</button>
+                </div>
             </div>
-            
-        </div> <br>
-        <button class="btn-json-toggle" id="btn-toggle-json" type="button" onclick="toggleBotonesJSON()">⚙️ Mostrar JSON</button>
-<br><br>
-                    <div class="json-actions-panel" id="json-actions-panel">
-                        <div class="json-route-row">
-                            <input id="ruta-json-guardado" class="json-route-input" type="text" readonly
-                                onclick="seleccionarRutaJSON()"
-                                placeholder="Sin ruta seleccionada: el JSON se descargará normal">
-                            <button class="btn-json btn-json-folder" type="button" onclick="seleccionarRutaJSON()">📁 Elegir ruta</button>
-                        </div>
-                        <button class="btn-json" type="button" onclick="descargarDatosJSON()">💾 Guardar JSON</button>
-                        <button class="btn-json btn-json-import" type="button" onclick="abrirCargadorJSON()">📂 Cargar JSON</button>
-                        <button class="btn-json btn-json-import" type="button" onclick="cargarUltimoJSONGuardadoAutomatico(true)">🔄 Último JSON</button>
-                    </div>
 
-                    <input type="file" id="input-cargar-json" accept=".json,application/json" style="display:none;" onchange="cargarDatosDesdeJSON(event)">
+            <div class="form-json-bar">
+                <button class="btn-json-toggle" id="btn-toggle-json" type="button" onclick="toggleBotonesJSON()">⚙️ Mostrar JSON</button>
+                <div class="json-actions-panel" id="json-actions-panel">
+                    <div class="json-route-row">
+                        <input id="ruta-json-guardado" class="json-route-input" type="text" readonly onclick="seleccionarRutaJSON()" placeholder="Sin ruta seleccionada: el JSON se descargará normal">
+                        <button class="btn-json btn-json-folder" type="button" onclick="seleccionarRutaJSON()">📁 Elegir ruta</button>
+                    </div>
+                    <button class="btn-json" type="button" onclick="descargarDatosJSON()">💾 Guardar JSON</button>
+                    <button class="btn-json btn-json-import" type="button" onclick="abrirCargadorJSON()">📂 Cargar JSON</button>
+                    <button class="btn-json btn-json-import" type="button" onclick="cargarUltimoJSONGuardadoAutomatico(true)">🔄 Último JSON</button>
+                    <button class="btn-json btn-json-danger" type="button" onclick="vaciarBaseLocalCompleta()">🧹 Vaciar todo</button>
                 </div>
+            </div>
+
+            <input type="file" id="input-cargar-json" accept=".json,application/json" style="display:none;" onchange="cargarDatosDesdeJSON(event)">
+        </div>
 
         <div class="board-grid" id="directorio-board"></div>
 
@@ -1158,7 +1317,7 @@
             { corp: "SPM", tipoUnidad: "movil", claves: ["SPM-", "PATRULLA", "UNIDAD MOVIL", "UNIDAD MÓVIL", "PICKUP", "PICK UP"], imagen: "SPM MOVIL.png", tipo: "Unidad móvil Policía", indicativo: "SPM" },
 
             { corp: "PC", tipoUnidad: "movil", claves: ["FOM-PC", "FOM PC", "UNIDAD MOVIL", "UNIDAD MÓVIL"], imagen: "PC MOVIL.png", tipo: "Unidad móvil Protección Civil", indicativo: "FOM-PC" },
-            { corp: "PC", tipoUnidad: "ambulancia", claves: ["FO-PC", "FO PC", "AMBULANCIA", "UNIDAD MEDICA", "UNIDAD MÉDICA"], imagen: "PC MEDICO.png", tipo: "Ambulancia Protección Civil", indicativo: "FO-PC" },
+            { corp: "PC", tipoUnidad: "ambulancia", claves: ["FOM-PC", "FOM PC", "AMBULANCIA", "UNIDAD MEDICA", "UNIDAD MÉDICA"], imagen: "PC MEDICO.png", tipo: "Ambulancia Protección Civil", indicativo: "FOM-PC" },
 
             { corp: "TRVM", tipoUnidad: "movil", claves: ["P-", "UNIDAD MOVIL", "UNIDAD MÓVIL", "PATRULLA", "PICKUP", "PICK UP"], imagen: "TRVM MOVIL.png", tipo: "Unidad móvil Tránsito", indicativo: "P" },
             { corp: "TRVM", tipoUnidad: "moto", claves: ["MOTOPATRULLA", "MOTO"], imagen: "TRVM MOTO.png", tipo: "Motopatrulla Tránsito", indicativo: "SIN NÚMERO" }
@@ -1171,7 +1330,7 @@
             ],
             "PC": [
                 { value: "movil", label: "🚑 Unidad móvil PC", ejemplo: "FOM-PC-03" },
-                { value: "ambulancia", label: "🚑 Ambulancia", ejemplo: "FO-PC-021" }
+                { value: "ambulancia", label: "🚑 Ambulancia", ejemplo: "FOM-PC-021" }
             ],
             "TRVM": [
                 { value: "movil", label: "🚦 Unidad móvil Tránsito", ejemplo: "P-015" },
@@ -1216,30 +1375,12 @@
             ]
         };
 
-        const dataBaseInicial = [
-            { corp: "SPM", tipo: "elemento", jerarquia: "COMISARIO", guardia: "", nombre: "EDGARDO VALDEZ MANZO", contacto: "993 112 3456", inicioTurno: "" },
-            { corp: "SPM", tipo: "elemento", jerarquia: "OFICIAL", guardia: "A", nombre: "MELISSA GUADALUPE GARCIA RIVERA", contacto: "917 108 2130", inicioTurno: "2026-06-24T08:00" },
-            { corp: "SPM", tipo: "elemento", jerarquia: "POLICIA PRIMERO", guardia: "B", nombre: "MONSERRAT DE LOS ANGELES HERNANDEZ MADRIGAL", contacto: "993 701 2459", inicioTurno: "2026-06-25T08:00" },
-            { corp: "SPM", tipo: "unidad", tipoUnidad: "moto", indicativo: "SIN NÚMERO", nombre: "MOTOPATRULLA POLICIAL", contacto: "", jerarquia: "", guardia: "", inicioTurno: "" },
+        // ✅ BASE 100% DINÁMICA: no se precarga ningún elemento ni unidad.
+        // Todo lo que aparece en pantalla sale de lo que captures, edites o importes por JSON.
 
-            { corp: "PC", tipo: "elemento", jerarquia: "DIRECTOR GENERAL PC", guardia: "", nombre: "ING. MANUEL LÓPEZ GÓMEZ", contacto: "993 556 7890", inicioTurno: "" },
-            { corp: "PC", tipo: "elemento", jerarquia: "PARAMEDICO", guardia: "A", nombre: "YARETZI ROMERO PÉREZ", contacto: "993 288 6088", inicioTurno: "2026-06-24T08:00" },
-            { corp: "PC", tipo: "elemento", jerarquia: "JEFE DE GUARDIAS", guardia: "B", nombre: "JOSE RODOLFO HERNANDEZ DE LA CRUZ", contacto: "917 286 6930", inicioTurno: "2026-06-25T08:00" },
-            { corp: "PC", tipo: "elemento", jerarquia: "OPERADOR-MEDICA", guardia: "B", nombre: "AMADO JAIR PADRON", contacto: "917 118 6272", inicioTurno: "2026-06-25T08:00" },
-            { corp: "PC", tipo: "elemento", jerarquia: "BRIGADISTA", guardia: "B", nombre: "EDDY ALBERTO BAUTISTA TORRES", contacto: "917 201 9889", inicioTurno: "2026-06-25T08:00" },
-            { corp: "PC", tipo: "unidad", tipoUnidad: "movil", indicativo: "FOM-PC-03", nombre: "UNIDAD MÓVIL PC (FOM-PC-03)", contacto: "", jerarquia: "", guardia: "", inicioTurno: "" },
-            { corp: "PC", tipo: "unidad", tipoUnidad: "ambulancia", indicativo: "FO-PC-021", nombre: "AMBULANCIA PC (FO-PC-021)", contacto: "", jerarquia: "", guardia: "", inicioTurno: "" },
-
-            { corp: "TRVM", tipo: "elemento", jerarquia: "DIRECTOR TRVM", guardia: "", nombre: "JOSE JIMENEZ", contacto: "917 126 2438", inicioTurno: "" },
-            { corp: "TRVM", tipo: "elemento", jerarquia: "PERITO TERRESTRE", guardia: "B", nombre: "JAIME MORALES URBINA", contacto: "936 100 7890", inicioTurno: "2026-06-25T04:00" },
-            { corp: "TRVM", tipo: "elemento", jerarquia: "OFICIAL DE TRANSITO", guardia: "A", nombre: "JUAN CARLOS JIMENEZ RODAS", contacto: "917 125 3746", inicioTurno: "2026-06-24T08:00" },
-            { corp: "TRVM", tipo: "unidad", tipoUnidad: "movil", indicativo: "P-015", nombre: "UNIDAD MÓVIL TRÁNSITO (P-015)", contacto: "", jerarquia: "", guardia: "", inicioTurno: "" },
-            { corp: "TRVM", tipo: "unidad", tipoUnidad: "moto", indicativo: "SIN NÚMERO", nombre: "MOTOPATRULLA TRÁNSITO", contacto: "", jerarquia: "", guardia: "", inicioTurno: "" }
-        ];
-
-        const CLAVE_DATOS_C5 = "c5_turnos_realtime";
-        const CLAVE_ULTIMO_JSON_C5 = "c5_ultimo_json_guardado";
-        const CLAVE_ULTIMO_JSON_ISO_C5 = "c5_ultimo_json_guardado_iso";
+        const CLAVE_DATOS_C5 = "c5_turnos_realtime_dinamico_v2";
+        const CLAVE_ULTIMO_JSON_C5 = "c5_ultimo_json_guardado_dinamico_v2";
+        const CLAVE_ULTIMO_JSON_ISO_C5 = "c5_ultimo_json_guardado_iso_dinamico_v2";
         const CLAVE_NOMBRE_CARPETA_JSON_C5 = "c5_nombre_carpeta_json";
         const DB_RUTA_JSON_C5 = "c5_ruta_json_db";
         const STORE_RUTA_JSON_C5 = "handles";
@@ -1247,41 +1388,25 @@
 
         function cargarDBDesdeLocalStorage() {
             try {
-                // Primero intenta leer automáticamente la última copia JSON guardada por el sistema.
-                const ultimoJSON = localStorage.getItem(CLAVE_ULTIMO_JSON_C5);
-                if (ultimoJSON) {
-                    const respaldo = JSON.parse(ultimoJSON);
-                    const registrosJSON = extraerRegistrosDeJSON(respaldo);
-                    if (validarRegistrosJSON(registrosJSON)) {
-                        return registrosJSON.map(item => ({ ...item }));
-                    }
-                }
-
-                // Respaldo normal del sistema en localStorage.
+                // Se carga únicamente la base viva del navegador.
+                // No se lee el último JSON automáticamente para que una copia vieja no pise tus cambios.
                 const guardado = localStorage.getItem(CLAVE_DATOS_C5);
-                if (!guardado) return dataBaseInicial;
+                if (!guardado) return [];
 
                 const parsed = JSON.parse(guardado);
-                return Array.isArray(parsed) ? parsed : dataBaseInicial;
+                const registros = extraerRegistrosDeJSON(parsed);
+
+                if (!validarRegistrosJSON(registros)) return [];
+                return registros.map(item => ({ ...item }));
             } catch (error) {
                 console.error("Error al leer datos guardados:", error);
-                return dataBaseInicial;
+                return [];
             }
         }
 
         let db = cargarDBDesdeLocalStorage();
 
-        // ✅ Unidades obligatorias para que aparezcan aunque ya exista información guardada en localStorage.
-        const unidadesBaseObligatorias = [
-            { corp: "PC", tipoUnidad: "movil", indicativo: "FOM-PC-03", nombre: "UNIDAD MÓVIL PC (FOM-PC-03)", claves: ["FOM-PC-03", "FOM PC 03"] },
-            { corp: "PC", tipoUnidad: "ambulancia", indicativo: "FO-PC-021", nombre: "AMBULANCIA PC (FO-PC-021)", claves: ["FO-PC-021", "FO PC 021", "FOM-PC-021", "FOM PC 021", "AMBULANCIA", "UNIDAD MEDICA", "UNIDAD MÉDICA"] },
-            { corp: "TRVM", tipoUnidad: "movil", indicativo: "P-015", nombre: "UNIDAD MÓVIL TRÁNSITO (P-015)", claves: ["P-015", "P 015"] },
-            { corp: "TRVM", tipoUnidad: "moto", indicativo: "SIN NÚMERO", nombre: "MOTOPATRULLA TRÁNSITO", claves: ["MOTOPATRULLA TRÁNSITO", "MOTO TRÁNSITO"] },
-            { corp: "SPM", tipoUnidad: "movil", indicativo: "SPM-014", nombre: "UNIDAD MÓVIL POLICÍA (SPM-014)", claves: ["SPM-014", "SPM 014", "UNIDAD MÓVIL POLICÍA", "UNIDAD MOVIL POLICIA"] },
-            { corp: "SPM", tipoUnidad: "moto", indicativo: "SIN NÚMERO", nombre: "MOTOPATRULLA POLICIAL", claves: ["MOTOPATRULLA", "MOTO"] }
-        ];
-
-        asegurarUnidadesBase();
+        normalizarDBDinamica();
 
         let controlPestanas = { "SPM": "elemento", "PC": "elemento", "TRVM": "elemento" };
         const nombresCorps = { "SPM": "Seguridad Pública Municipal", "PC": "Protección Civil", "TRVM": "Tránsito Vial Municipal" };
@@ -1318,11 +1443,20 @@
 
         let editIndex = -1;
 
-        setInterval(() => {
+        function actualizarRelojC5() {
             const ahora = new Date();
-            document.getElementById("live-clock").innerText = `⏱️ HORA OFICIAL C5: ${ahora.toLocaleString('es-MX')}`;
-            construirTableroUI();
-        }, 1000);
+            const opcionesFecha = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const opcionesHora = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+
+            const fecha = ahora.toLocaleDateString('es-MX', opcionesFecha);
+            const hora = ahora.toLocaleTimeString('es-MX', opcionesHora);
+            const reloj = document.getElementById("live-clock");
+            if (reloj) reloj.innerText = `⏱️ HORA OFICIAL C5: ${fecha} - ${hora}`;
+        }
+
+        actualizarRelojC5();
+        setInterval(actualizarRelojC5, 1000);
+        setInterval(construirTableroUI, 60000);
 
         function toggleGrupo(idGrupo) {
             estadosColapsados[idGrupo] = !estadosColapsados[idGrupo];
@@ -1334,14 +1468,34 @@
             return jerarquia.startsWith("DIRECTOR") || jerarquia.startsWith("COMISARIO") || jerarquia.startsWith("SUBDIRECTOR") || jerarquia.startsWith("SUBCOMISARIO");
         }
 
-        function obtenerConfigTurnoPorCorp(corp) {
-            // SPM y PC: rol 24x24 = trabaja 24 horas y descansa 24 horas.
-            // TRVM: turno de 8 horas = trabaja 8 horas y vuelve al mismo horario cada 24 horas.
+        function obtenerTipoJornadaTRVM(item = {}) {
+            const valor = (item.jornadaTurno || item.tipoJornada || item.turnoTRVM || item.jornadaTRVM || "").toString().toLowerCase();
+            return valor.includes("24") ? "24x24" : "8h";
+        }
+
+        function obtenerEtiquetaJornadaTurno(item, corp) {
             if (corp === "TRVM") {
+                return obtenerTipoJornadaTRVM(item) === "24x24" ? "24x24" : "8 horas";
+            }
+            return "24x24";
+        }
+
+        function obtenerConfigTurnoPorCorp(corp, item = {}) {
+            // SPM y PC: rol 24x24 = trabaja 24 horas y descansa 24 horas.
+            // TRVM: ahora se define por elemento; puede ser 8 horas o 24x24.
+            if (corp === "TRVM") {
+                const jornada = obtenerTipoJornadaTRVM(item);
+                if (jornada === "24x24") {
+                    return {
+                        horasActivas: 24,
+                        horasCiclo: 48,
+                        descripcion: "Tránsito 24x24; trabaja 24 horas y descansa 24 horas."
+                    };
+                }
                 return {
                     horasActivas: 8,
                     horasCiclo: 24,
-                    descripcion: "Turno de 8 horas; se repite diariamente desde la hora inicial capturada."
+                    descripcion: "Tránsito 8 horas; se repite diariamente desde la hora inicial capturada."
                 };
             }
             return {
@@ -1351,8 +1505,8 @@
             };
         }
 
-        function obtenerHorasTurnoPorCorp(corp) {
-            return obtenerConfigTurnoPorCorp(corp).horasActivas;
+        function obtenerHorasTurnoPorCorp(corp, item = {}) {
+            return obtenerConfigTurnoPorCorp(corp, item).horasActivas;
         }
 
         function formatearFechaParaInput(fecha) {
@@ -1370,7 +1524,15 @@
         function actualizarAyudaFechaTurno() {
             const hint = document.getElementById("fecha-hint");
             const label = document.getElementById("label-fecha-inicio");
-            if (label) label.innerText = "7. Fecha inicial y hora de inicio";
+            const corp = document.getElementById("ins-corp")?.value || "SPM";
+            const tipo = document.getElementById("ins-tipo")?.value || "elemento";
+            const jerarquia = document.getElementById("ins-jerarquia")?.value || "";
+            const esMando = verificarSiEsMando(jerarquia);
+            const jornadaTRVM = document.getElementById("ins-jornada-trvm")?.value || "8h";
+            const cfg = obtenerConfigTurnoPorCorp(corp, { jornadaTurno: jornadaTRVM });
+
+            if (label) label.innerText = corp === "TRVM" ? "Fecha base del turno" : "Fecha y hora de inicio";
+
             if (hint) {
                 hint.innerText = "";
                 hint.style.display = "none";
@@ -1463,8 +1625,8 @@
             const ejemplo = op ? op.ejemplo : "SPM-014";
 
             lblNombre.innerText = tipoUnidad === "moto"
-                ? "4. Indicativo / nombre de la moto"
-                : "4. Indicativo de la unidad";
+                ? "Indicativo / nombre de la moto"
+                : "Indicativo de la unidad";
 
             inputNombre.placeholder = tipoUnidad === "moto"
                 ? "Ej: sin número o escribe un nombre"
@@ -1483,7 +1645,7 @@
             const n = (nombre || "").toUpperCase();
             const entreParentesis = n.match(/\(([^)]+)\)/);
             if (entreParentesis) return entreParentesis[1].trim();
-            const directo = n.match(/\b(FOM-PC-\d+|FO-PC-\d+|SPM-\d+|P-\d+)\b/);
+            const directo = n.match(/\b(FOM-PC-\d+|FOM-PC-PC-\d+|SPM-\d+|P-\d+)\b/);
             if (directo) return directo[1].trim();
             if (tipoUnidad === "moto") return "SIN NÚMERO";
             return "";
@@ -1509,89 +1671,59 @@
         function obtenerPlaceholderUnidad(corp) {
             const ejemplos = {
                 "SPM": "Ej: MOTOPATRULLA POLICIAL",
-                "PC": "Ej: UNIDAD MÓVIL PC (FOM-PC-03) o AMBULANCIA PC (FO-PC-021)",
+                "PC": "Ej: UNIDAD MÓVIL PC (FOM-PC-03) o AMBULANCIA PC (FOM-PC-021)",
                 "TRVM": "Ej: UNIDAD MÓVIL TRÁNSITO (P-015) o MOTOPATRULLA TRÁNSITO"
             };
             return ejemplos[corp] || "Ej: Unidad e indicativo";
         }
 
-        function asegurarUnidadesBase() {
-            // Corrige nombres antiguos sin borrar información del usuario.
-            db.forEach(item => {
-                if (item.tipo !== "unidad") return;
-                const n = normalizarTexto(item.nombre);
-                if (item.corp === "PC" && (n.includes("FOM-PC-021") || n.includes("FOM PC 021") || n.includes("UNIDAD MEDICA"))) {
-                    item.nombre = "AMBULANCIA PC (FO-PC-021)";
-                    item.tipoUnidad = "ambulancia";
-                    item.indicativo = "FO-PC-021";
-                }
-                if (item.corp === "PC" && (n.includes("FOM-PC-03") || n.includes("FOM PC 03"))) {
-                    item.tipoUnidad = "movil";
-                    item.indicativo = "FOM-PC-03";
-                }
-                if (item.corp === "TRVM" && n.includes("P-015")) {
-                    item.nombre = "UNIDAD MÓVIL TRÁNSITO (P-015)";
-                    item.tipoUnidad = "movil";
-                    item.indicativo = "P-015";
-                }
-                if (item.corp === "TRVM" && n.includes("MOTOPATRULLA")) {
-                    item.nombre = "MOTOPATRULLA TRÁNSITO";
-                    item.tipoUnidad = "moto";
-                    item.indicativo = "SIN NÚMERO";
-                }
-                if (item.corp === "SPM" && n.includes("MOTOPATRULLA")) {
-                    item.nombre = "MOTOPATRULLA POLICIAL";
-                    item.tipoUnidad = "moto";
-                    item.indicativo = "SIN NÚMERO";
-                }
+        function normalizarDBDinamica() {
+            // Normaliza datos existentes sin crear registros nuevos.
+            // IMPORTANTE: esta función NO mete unidades, NO mete elementos y NO restaura datos iniciales.
+            if (!Array.isArray(db)) db = [];
 
-                if (!item.tipoUnidad) item.tipoUnidad = inferirTipoUnidad(item.corp, item.nombre, item);
-                if (!item.indicativo) item.indicativo = obtenerIndicativoUnidad(item.corp, item.tipoUnidad, item.nombre, item);
-            });
+            db = db
+                .filter(item => item && typeof item === "object" && item.corp && item.tipo && item.nombre)
+                .map(item => {
+                    const limpio = { ...item };
 
-            unidadesBaseObligatorias.forEach(unidad => {
-                const existe = db.some(item => {
-                    if (item.corp !== unidad.corp || item.tipo !== "unidad") return false;
-                    const n = normalizarTexto(item.nombre);
-                    return unidad.claves.some(clave => n.includes(normalizarTexto(clave)));
+                    if (limpio.tipo === "unidad") {
+                        limpio.tipoUnidad = limpio.tipoUnidad || inferirTipoUnidad(limpio.corp, limpio.nombre, limpio);
+                        limpio.indicativo = limpio.indicativo || obtenerIndicativoUnidad(limpio.corp, limpio.tipoUnidad, limpio.nombre, limpio);
+                        limpio.jerarquia = "";
+                        limpio.guardia = "";
+                        limpio.contacto = "";
+                        limpio.inicioTurno = "";
+                    }
+
+                    if (limpio.tipo === "elemento") {
+                        limpio.nombre = (limpio.nombre || "").toString().trim().toUpperCase();
+                        limpio.sexo = limpio.sexo || inferirSexoPorNombre(limpio.nombre);
+                        if (verificarSiEsMando(limpio.jerarquia)) {
+                            limpio.guardia = "";
+                            limpio.inicioTurno = "";
+                            limpio.jornadaTurno = "";
+                            limpio.unidadAsignada = "BASE";
+                            limpio.unidadAsignadaNombre = "BASE";
+                        } else {
+                            if (limpio.corp === "TRVM") {
+                                limpio.jornadaTurno = obtenerTipoJornadaTRVM(limpio);
+                            } else {
+                                limpio.jornadaTurno = "";
+                            }
+                            limpio.unidadAsignada = limpio.unidadAsignada || "BASE";
+                            limpio.unidadAsignadaNombre = limpio.unidadAsignadaNombre || "BASE / SIN UNIDAD";
+                        }
+                    }
+
+                    return limpio;
                 });
-                if (!existe) {
-                    db.push({ corp: unidad.corp, tipo: "unidad", tipoUnidad: unidad.tipoUnidad, indicativo: unidad.indicativo, nombre: unidad.nombre, contacto: "", jerarquia: "", guardia: "", inicioTurno: "" });
-                }
-            });
-
-            // Si hay elementos antiguos sin ubicación, se les asigna automáticamente una unidad base por corporación.
-            db.forEach(item => {
-                if (item.tipo !== "elemento") return;
-                if (verificarSiEsMando(item.jerarquia)) {
-                    item.unidadAsignada = "BASE";
-                    item.unidadAsignadaNombre = "BASE";
-                    return;
-                }
-                if (!item.unidadAsignada) {
-                    let unidadSugerida = null;
-                    const j = normalizarTexto(item.jerarquia);
-                    if (item.corp === "PC" && (j.includes("MEDICO") || j.includes("PARAMEDICO") || j.includes("OPERADOR-MEDICA"))) {
-                        unidadSugerida = db.find(u => u.corp === "PC" && u.tipo === "unidad" && u.tipoUnidad === "ambulancia");
-                    }
-                    if (!unidadSugerida) {
-                        unidadSugerida = db.find(u => u.corp === item.corp && u.tipo === "unidad" && u.tipoUnidad === "movil") || db.find(u => u.corp === item.corp && u.tipo === "unidad");
-                    }
-                    if (unidadSugerida) {
-                        const tipoUnidad = inferirTipoUnidad(unidadSugerida.corp, unidadSugerida.nombre, unidadSugerida);
-                        const indicativo = obtenerIndicativoUnidad(unidadSugerida.corp, tipoUnidad, unidadSugerida.nombre, unidadSugerida);
-                        item.unidadAsignada = construirIdUnidad({ ...unidadSugerida, tipoUnidad, indicativo });
-                        item.unidadAsignadaNombre = unidadSugerida.nombre;
-                    } else {
-                        item.unidadAsignada = "BASE";
-                        item.unidadAsignadaNombre = "BASE / SIN UNIDAD";
-                    }
-                }
-            });
-
-            localStorage.setItem("c5_turnos_realtime", JSON.stringify(db));
         }
 
+        // Compatibilidad con versiones anteriores del archivo: ya no agrega unidades obligatorias.
+        function asegurarUnidadesBase() {
+            normalizarDBDinamica();
+        }
 
         function construirIdUnidad(item) {
             return [item.corp || "", item.tipoUnidad || "", item.indicativo || "", item.nombre || ""].join("|");
@@ -1765,6 +1897,7 @@
             const sx = document.getElementById("group-sexo");
             const jg = document.getElementById("group-jerarquia");
             const gd = document.getElementById("group-guardia");
+            const groupJornadaTRVM = document.getElementById("group-jornada-trvm");
             const fc = document.getElementById("group-fecha");
             const ct = document.getElementById("group-contacto");
             const lblNombre = document.getElementById("label-nombre");
@@ -1782,6 +1915,7 @@
                 if (groupUnidadAsignada) groupUnidadAsignada.style.display = "none";
                 jg.style.display = "none";
                 gd.style.display = "none";
+                if (groupJornadaTRVM) groupJornadaTRVM.style.display = "none";
                 fc.style.display = "none";
                 ct.style.display = "none";
                 if (sx) sx.style.display = "none";
@@ -1795,7 +1929,7 @@
             jg.style.display = "flex";
             ct.style.display = "flex";
             if (sx) sx.style.display = "flex";
-            lblNombre.innerText = "8. Nombre Completo";
+            lblNombre.innerText = "Nombre completo";
             inputNombre.placeholder = "Ej: Juan Lopez García";
 
             actualizarAyudaFechaTurno();
@@ -1803,6 +1937,7 @@
             if (esMando) {
                 // Mandos superiores siempre quedan en BASE y no se asignan a unidad.
                 gd.style.display = "none";
+                if (groupJornadaTRVM) groupJornadaTRVM.style.display = "none";
                 fc.style.display = "none";
                 if (groupAsignarUnidad) groupAsignarUnidad.style.display = "none";
                 if (groupTipoUnidadAsignada) groupTipoUnidadAsignada.style.display = "none";
@@ -1810,10 +1945,14 @@
                 inputFecha.required = false;
             } else {
                 gd.style.display = "flex";
+                if (groupJornadaTRVM) {
+                    groupJornadaTRVM.style.display = document.getElementById("ins-corp").value === "TRVM" ? "flex" : "none";
+                }
                 fc.style.display = "flex";
                 if (groupAsignarUnidad) groupAsignarUnidad.style.display = "flex";
                 inputFecha.required = true;
                 ponerFechaInicialSiVacia();
+                actualizarAyudaFechaTurno();
 
                 const check = document.getElementById("ins-asignar-unidad");
                 if (check && editIndex === -1) check.checked = true;
@@ -1851,7 +1990,7 @@
                 return { texto: "⚠️ FECHA INVÁLIDA", clase: "fuera-turno", esActivo: false, prioridad: 1, vigencia: "Edita el elemento y corrige la fecha inicial." };
             }
 
-            const cfg = obtenerConfigTurnoPorCorp(corp);
+            const cfg = obtenerConfigTurnoPorCorp(corp, item);
             const msHora = 60 * 60 * 1000;
             const msActivo = cfg.horasActivas * msHora;
             const msCiclo = cfg.horasCiclo * msHora;
@@ -1890,6 +2029,51 @@
                 prioridad: 1,
                 vigencia: `Último turno terminó: ${finTurnoActual.toLocaleString('es-MX', formato)} • Próximo: ${proximoInicio.toLocaleString('es-MX', formato)}`
             };
+        }
+
+        function mostrarBotonesFormulario() {
+            const toolbar = document.getElementById("form-action-toolbar");
+            const panel = document.querySelector(".form-panel");
+            const botonCancelar = document.getElementById("btn-cancelar-edicion");
+
+            if (toolbar) {
+                toolbar.classList.add("visible");
+                toolbar.setAttribute("aria-hidden", "false");
+            }
+            if (panel) panel.classList.add("form-active");
+            if (botonCancelar) botonCancelar.style.display = "inline-flex";
+        }
+
+        function ocultarBotonesFormulario() {
+            const toolbar = document.getElementById("form-action-toolbar");
+            const panel = document.querySelector(".form-panel");
+
+            if (toolbar) {
+                toolbar.classList.remove("visible");
+                toolbar.setAttribute("aria-hidden", "true");
+            }
+            if (panel) panel.classList.remove("form-active");
+        }
+
+        function inicializarBotonesDinamicosFormulario() {
+            const grid = document.querySelector(".form-grid");
+            if (!grid) return;
+
+            const activarSiEsCampoFormulario = (evento) => {
+                const objetivo = evento.target;
+                if (!objetivo) return;
+                if (objetivo.closest && objetivo.closest(".action-toolbar")) return;
+
+                const esCampo = objetivo.matches && objetivo.matches("input, select");
+                const esSwitch = objetivo.closest && objetivo.closest(".switch-row");
+                if (esCampo || esSwitch) mostrarBotonesFormulario();
+            };
+
+            ["focusin", "input", "change", "click"].forEach(tipoEvento => {
+                grid.addEventListener(tipoEvento, activarSiEsCampoFormulario);
+            });
+
+            ocultarBotonesFormulario();
         }
 
         function agregarAlDirectorio() {
@@ -1964,6 +2148,7 @@
                     nombre: valorNombre.toUpperCase(),
                     sexo: document.getElementById("ins-sexo")?.value || inferirSexoPorNombre(valorNombre),
                     guardia: !esMando ? document.getElementById("ins-guardia").value : "",
+                    jornadaTurno: (!esMando && corp === "TRVM") ? (document.getElementById("ins-jornada-trvm")?.value || "8h") : "",
                     jerarquia,
                     contacto: document.getElementById("ins-contacto").value,
                     inicioTurno: !esMando ? fechaInicio : "",
@@ -1973,10 +2158,34 @@
             }
 
             if (editIndex > -1) {
+                const registroAnterior = db[editIndex];
+                const idUnidadAnterior = registroAnterior?.tipo === "unidad"
+                    ? construirIdUnidad({
+                        ...registroAnterior,
+                        tipoUnidad: inferirTipoUnidad(registroAnterior.corp, registroAnterior.nombre, registroAnterior),
+                        indicativo: obtenerIndicativoUnidad(registroAnterior.corp, inferirTipoUnidad(registroAnterior.corp, registroAnterior.nombre, registroAnterior), registroAnterior.nombre, registroAnterior)
+                    })
+                    : "";
+
                 db[editIndex] = registroData;
+
+                if (registroAnterior?.tipo === "unidad" && idUnidadAnterior) {
+                    const nuevoTipoUnidad = inferirTipoUnidad(registroData.corp, registroData.nombre, registroData);
+                    const nuevoIndicativo = obtenerIndicativoUnidad(registroData.corp, nuevoTipoUnidad, registroData.nombre, registroData);
+                    const nuevoIdUnidad = construirIdUnidad({ ...registroData, tipoUnidad: nuevoTipoUnidad, indicativo: nuevoIndicativo });
+
+                    db.forEach(item => {
+                        if (item.tipo === "elemento" && item.unidadAsignada === idUnidadAnterior) {
+                            item.unidadAsignada = nuevoIdUnidad;
+                            item.unidadAsignadaNombre = registroData.nombre;
+                        }
+                    });
+                }
+
                 editIndex = -1;
                 document.getElementById("btn-registrar-c5").innerText = "Registrar";
-                document.getElementById("btn-cancelar-edicion").style.display = "none";
+                document.getElementById("btn-cancelar-edicion").style.display = "inline-flex";
+                document.getElementById("btn-cancelar-edicion").innerText = "Cancelar";
                 document.getElementById("form-action-title").innerText = "➕ Registro Inmediato de Recursos";
                 notificar("Recurso actualizado correctamente.", "success");
             } else {
@@ -1998,6 +2207,8 @@
                 if (item.tipo === "elemento") {
                     document.getElementById("ins-jerarquia").value = item.jerarquia;
                     document.getElementById("ins-guardia").value = item.guardia || "A";
+                    const selectJornadaTRVM = document.getElementById("ins-jornada-trvm");
+                    if (selectJornadaTRVM) selectJornadaTRVM.value = item.corp === "TRVM" ? obtenerTipoJornadaTRVM(item) : "8h";
                     document.getElementById("ins-contacto").value = item.contacto;
                     document.getElementById("ins-fecha-inicio").value = item.inicioTurno;
                     document.getElementById("ins-nombre").value = item.nombre;
@@ -2023,14 +2234,17 @@
                 conmutarCamposFormulario();
             });
             document.getElementById("btn-registrar-c5").innerText = "Actualizar";
-            document.getElementById("btn-cancelar-edicion").style.display = "inline-block";
+            document.getElementById("btn-cancelar-edicion").style.display = "inline-flex";
+            document.getElementById("btn-cancelar-edicion").innerText = "Cancelar";
+            mostrarBotonesFormulario();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function cancelarEdicion() {
             editIndex = -1;
             document.getElementById("btn-registrar-c5").innerText = "Registrar";
-            document.getElementById("btn-cancelar-edicion").style.display = "none";
+            document.getElementById("btn-cancelar-edicion").style.display = "inline-flex";
+                document.getElementById("btn-cancelar-edicion").innerText = "Cancelar";
             document.getElementById("form-action-title").innerText = "➕ Registro Inmediato de Recursos";
 
             // Reinicia el formulario al estado inicial después de agregar, editar o cancelar.
@@ -2042,6 +2256,8 @@
             document.getElementById("ins-contacto").value = "";
             document.getElementById("ins-fecha-inicio").value = "";
             document.getElementById("ins-guardia").value = "A";
+            const selectJornadaCancelar = document.getElementById("ins-jornada-trvm");
+            if (selectJornadaCancelar) selectJornadaCancelar.value = "8h";
             const checkAsignar = document.getElementById("ins-asignar-unidad");
             if (checkAsignar) checkAsignar.checked = true;
 
@@ -2050,6 +2266,7 @@
             actualizarOpcionesUnidadAsignada();
             actualizarOpcionesJerarquia();
             conmutarCamposFormulario();
+            ocultarBotonesFormulario();
         }
 
         function mostrarRevertirEliminacion(itemEliminado, indiceOriginal) {
@@ -2169,6 +2386,7 @@
                 `Celular: ${item.contacto || "Sin teléfono"}`,
                 esMando ? "Ubicación: BASE" : `Unidad asignada: ${obtenerTextoUnidadElemento(item)}`,
                 !esMando ? `Guardia/Grupo: ${item.guardia || "S/G"}` : "",
+                (!esMando && corp === "TRVM") ? `Jornada: ${obtenerEtiquetaJornadaTurno(item, corp)}` : "",
                 !esMando ? `Estado: ${limpiarTextoCopia(turno.texto)}` : "Estado: MANDO SUPERIOR",
                 !esMando ? `Fecha inicial: ${item.inicioTurno || "Sin fecha base"}` : "",
                 `Vigencia: ${limpiarTextoCopia(turno.vigencia)}`
@@ -2218,6 +2436,7 @@
                 unidad: esMando ? "BASE" : obtenerTextoUnidadElemento(item),
                 rango: item.jerarquia || "Sin rango",
                 guardia: !esMando ? (item.guardia || "S/G") : "MANDO SUPERIOR",
+                jornada: (!esMando && corp === "TRVM") ? obtenerEtiquetaJornadaTurno(item, corp) : "24x24",
                 estado: esMando ? "MANDO SUPERIOR" : limpiarTextoCopia(turno.texto),
                 corporacion: nombresCorps[corp] || corp
             };
@@ -2337,12 +2556,16 @@
                                 : "";
                             const claseSexoTarjeta = obtenerClaseSexoElemento(item);
                             const etiquetaSexoHTML = `<span class="status-badge sexo-badge ${claseSexoTarjeta}">${obtenerEtiquetaSexoElemento(item)}</span>`;
+                            const etiquetaJornadaHTML = (!esMando && c === "TRVM")
+                                ? `<span class="status-badge guardia-badge">⏱️ Jornada: ${obtenerEtiquetaJornadaTurno(item, c)}</span>`
+                                : "";
 
                             const HTMLTarjeta = `
                             <div class="data-card ${claseSexoTarjeta}" style="${obtenerEstiloTarjetaElemento(item, turno, esMando)}">
                                 <span class="status-badge ${turno.clase}" ${obtenerEstiloBadgeMando(item, esMando)}>${turno.texto}</span>
                                 ${etiquetaSexoHTML}
                                 ${!esMando ? `<span class="status-badge guardia-badge">🛡️ Gpo: ${item.guardia || 'S/G'}</span>` : ''}
+                                ${etiquetaJornadaHTML}
                                 ${etiquetaSubArea ? `<span class="status-badge area-badge">${etiquetaSubArea}</span>` : ''}
                                 ${etiquetaUnidadAsignadaHTML}
                                 <div class="card-title">${item.jerarquia}: ${item.nombre}</div>
@@ -2354,6 +2577,7 @@
                                     <button class="copy-chip" type="button" onclick="copiarCampoElemento(${originalIndex}, 'celular')">📋 Celular</button>
                                     <button class="copy-chip" type="button" onclick="copiarCampoElemento(${originalIndex}, 'unidad')">📋 ${esMando ? 'Base' : 'Unidad'}</button>
                                     <button class="copy-chip" type="button" onclick="copiarCampoElemento(${originalIndex}, 'rango')">📋 Rango</button>
+                                    ${(!esMando && c === "TRVM") ? `<button class="copy-chip" type="button" onclick="copiarCampoElemento(${originalIndex}, 'jornada')">📋 Jornada</button>` : ""}
                                 </div>
                                 <div class="card-actions">
                                     <button class="btn-card-action edit" title="Editar" onclick="iniciarEdicion(${originalIndex})">✏️</button>
@@ -2559,8 +2783,8 @@
                 }
 
                 db = registros.map(item => ({ ...item }));
+                normalizarDBDinamica();
                 localStorage.setItem(CLAVE_DATOS_C5, JSON.stringify(db));
-                asegurarUnidadesBase();
 
                 if (typeof cancelarEdicion === "function") cancelarEdicion();
                 construirTableroUI();
@@ -2619,8 +2843,8 @@
                     db = registros.map(item => ({ ...item }));
                     localStorage.setItem(CLAVE_DATOS_C5, JSON.stringify(db));
 
-                    // Conserva las unidades base obligatorias y corrige datos antiguos sin borrar el JSON importado.
-                    asegurarUnidadesBase();
+                    // Normaliza el JSON importado sin agregar datos iniciales ni unidades obligatorias.
+                    normalizarDBDinamica();
 
                     const respaldoImportado = datosJSON && Array.isArray(datosJSON.registros)
                         ? { ...datosJSON, registros: db, fechaExportacionISO: datosJSON.fechaExportacionISO || new Date().toISOString() }
@@ -2803,7 +3027,8 @@
 
                 const json = JSON.stringify(respaldo, null, 2);
                 const fechaArchivo = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-                const nombreArchivo = `respaldo_c5_911_${fechaArchivo}.json`;
+              const nombreArchivo = `respaldo_c5_911_${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}-${String(new Date().getDate()).padStart(2,'0')}_${new Date().toLocaleTimeString('es-MX',{hour12:true}).replace(/:/g,'-').replace(' ','')}.json`;
+
 
                 const guardadoEnRuta = await guardarJSONEnRutaSeleccionada(nombreArchivo, json);
                 if (guardadoEnRuta) return;
@@ -2816,15 +3041,31 @@
         }
 
         function guardarYActualizar() {
+            normalizarDBDinamica();
             localStorage.setItem(CLAVE_DATOS_C5, JSON.stringify(db));
             guardarUltimoJSONEnNavegador(crearRespaldoActualJSON("autosave"));
             construirTableroUI();
+        }
+
+        function vaciarBaseLocalCompleta() {
+            confirmarNotificacion("¿Vaciar todo el directorio? Se borrarán los datos locales de esta versión dinámica. Guarda un JSON antes si necesitas respaldo.", () => {
+                db = [];
+                editIndex = -1;
+                localStorage.removeItem(CLAVE_DATOS_C5);
+                localStorage.removeItem(CLAVE_ULTIMO_JSON_C5);
+                localStorage.removeItem(CLAVE_ULTIMO_JSON_ISO_C5);
+                if (typeof cancelarEdicion === "function") cancelarEdicion();
+                construirTableroUI();
+                notificar("Directorio vacío. Ya no hay datos iniciales ni registros precargados.", "success", 5200);
+            });
         }
 
         inicializarRutaJSONGuardada();
         actualizarOpcionesTipoUnidadPorCorp();
         actualizarOpcionesUnidadAsignada();
         actualizarOpcionesJerarquia();
+        construirTableroUI();
+        inicializarBotonesDinamicosFormulario();
 
         function toggleBotonesJSON(forzarMostrar = null) {
             const panel = document.getElementById("json-actions-panel");
